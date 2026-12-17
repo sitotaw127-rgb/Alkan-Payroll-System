@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web basedPayroll - Alkan College Enterprise</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #eef2f6;
+            color: #1e293b;
+            padding: 25px;
+        }
+
+        .main-wrapper {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .top-bar {
+            background-color: #1e334a;
+            color: white;
+            padding: 18px 25px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .top-bar h1 {
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .top-bar p {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 3px;
+        }
+
+        .actor-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .actor-box label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .actor-box select {
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            font-size: 13px;
+            font-weight: 600;
+            background: white;
+            color: #0f172a;
+            cursor: pointer;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.8fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            min-height: 220px;
+        }
+
+        .card h2 {
+            font-size: 17px;
+            color: #0f172a;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #334155;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 9px 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+
+        .btn-primary {
+            background: #1e334a;
+            color: white;
+        }
+
+        .btn-success {
+            background: #16a34a;
+            color: white;
+        }
+
+        .btn-warning {
+            background: #d97706;
+            color: white;
+        }
+
+        .act-btn {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-right: 4px;
+        }
+
+        .act-approve {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .act-reject {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .act-pay {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .act-slip {
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+        }
+
+        .badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .st-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .st-approved {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .st-paid {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .st-rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th,
+        td {
+            padding: 11px 10px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: #334155;
+            font-weight: 700;
+        }
+
+        .stat-box {
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #1e334a;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-wrapper">
+        <div class="top-bar">
+            <div>
+                <h1>Payroll Management System for Alkan College</h1>
+                <p>System Architecture Prototype Based on Use Case Diagram</p>
+            </div>
+            <div class="actor-box">
+                <label for="actorSelect">Switch Actor Context:</label>
+                <select id="actorSelect" onchange="switchActor()">
+                    <option value="admin">Admin (አስተዳዳሪ)</option>
+                    <option value="manager" selected>Manager (ስራ አስኪያጅ)</option>
+                    <option value="finance">Finance (ፋይናንስ ክፍል)</option>
+                    <option value="cashier">Cashier (ገንዘብ ያዥ)</option>
+                    <option value="user">User (መደበኛ ሰራተኛ)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="content-grid">
+            <div class="card" id="leftPanel"></div>
+            <div class="card">
+                <h2>Alkan Staff Registry Database</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Basic Salary</th>
+                            <th>Net Salary</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="staffTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function calculateNet(basic) {
+            let tax = 0;
+            if (basic <= 600) tax = 0;
+            else if (basic <= 1650) tax = (basic * 0.10) - 60;
+            else if (basic <= 3200) tax = (basic * 0.15) - 142.50;
+            else if (basic <= 5250) tax = (basic * 0.20) - 302.50;
+            else if (basic <= 7800) tax = (basic * 0.25) - 565;
+            else if (basic <= 10900) tax = (basic * 0.30) - 955;
+            else tax = (basic * 0.35) - 1500;
+            let pension = basic * 0.07;
+            return (basic - tax - pension).toFixed(2);
+        }
+
+        let staffList = [
+            {id: "ALK-001", name: "Sitotaw Workie", dept: "IT Department", basic: 12000, net: calculateNet(12000), status: "Pending Approval"},
+            {id: "ALK-002", name: "Hanna Kebede", dept: "Health Science", basic: 10500, net: calculateNet(10500), status: "Approved"},
+            {id: "ALK-003", name: "Dawit Alemu", dept: "Business & Econ", basic: 8500, net: calculateNet(8500), status: "Paid"}
+        ];
+
+        function switchActor() {
+            const actor = document.getElementById("actorSelect").value;
+            const leftPanel = document.getElementById("leftPanel");
+
+            if (actor === "admin") {
+                leftPanel.innerHTML = '<h2>Admin Panel (አስተዳዳሪ)</h2>' +
+                    '<div class="form-group"><label>Staff ID</label><input type="text" id="newId" placeholder="e.g. ALK-004"></div>' +
+                    '<div class="form-group"><label>Full Name</label><input type="text" id="newName" placeholder="e.g. Abebe Bikila"></div>' +
+                    '<div class="form-group"><label>Department</label><input type="text" id="newDept" placeholder="e.g. Information Technology"></div>' +
+                    '<div class="form-group"><label>Basic Salary (ETB)</label><input type="number" id="newBasic" placeholder="e.g. 9500"></div>' +
+                    '<button class="btn btn-primary" onclick="addStaff()">+ Register New Staff</button>';
+            } else if (actor === "manager") {
+                const pendingCount = staffList.filter(s => s.status === "Pending Approval").length;
+                const approvedCount = staffList.filter(s => s.status === "Approved" || s.status === "Paid").length;
+                leftPanel.innerHTML = '<h2>Manager Dashboard (ስራ አስኪያጅ)</h2>' +
+                    '<div class="stat-box"><strong>Pending Payroll Approvals:</strong> ' + pendingCount + ' Staff</div>' +
+                    '<div class="stat-box"><strong>Approved Records:</strong> ' + approvedCount + ' Staff</div>' +
+                    '<p style="font-size:13px; color:#475569; margin:12px 0;">Use the action buttons in the table to <b>Approve</b> or <b>Reject</b> pending payroll records.</p>' +
+                    '<button class="btn btn-success" onclick="approveAll()">Approve All Pending Payrolls</button>';
+            } else if (actor === "finance") {
+                let totalGross = staffList.reduce((sum, s) => sum + Number(s.basic), 0);
+                let totalNet = staffList.reduce((sum, s) => sum + Number(s.net), 0);
+                leftPanel.innerHTML = '<h2>Finance Control (ፋይናንስ ክፍል)</h2>' +
+                    '<div class="stat-box"><strong>Total Gross Budget:</strong> ' + totalGross.toLocaleString() + ' ETB</div>' +
+                    '<div class="stat-box"><strong>Total Net Payable:</strong> ' + totalNet.toLocaleString() + ' ETB</div>' +
+                    '<button class="btn btn-primary" onclick="recalculateAll()">Verify & Recalculate Payroll</button>';
+            } else if (actor === "cashier") {
+                const readyToPay = staffList.filter(s => s.status === "Approved").length;
+                const paidCount = staffList.filter(s => s.status === "Paid").length;
+                leftPanel.innerHTML = '<h2>Cashier Disbursement (ገንዘብ ያዥ)</h2>' +
+                    '<div class="stat-box"><strong>Ready for Payment (Approved):</strong> ' + readyToPay + ' Staff</div>' +
+                    '<div class="stat-box"><strong>Completed Payments (Paid):</strong> ' + paidCount + ' Staff</div>' +
+                    '<button class="btn btn-warning" onclick="payAllApproved()">Disburse All Approved Salaries</button>';
+            } else if (actor === "user") {
+                let options = "";
+                for (let i = 0; i < staffList.length; i++) {
+                    options += '<option value="' + i + '">' + staffList[i].id + ' - ' + staffList[i].name + '</option>';
+                }
+                leftPanel.innerHTML = '<h2>Employee Self-Service (ሰራተኛ)</h2>' +
+                    '<div class="form-group"><label>Select Your Staff Profile</label>' +
+                    '<select id="userProfileSelect" onchange="showUserDetail()">' + options + '</select></div>' +
+                    '<div id="userDetailBox" class="stat-box"></div>';
+                showUserDetail();
+            }
+            renderTable();
+        }
+
+        function showUserDetail() {
+            const idx = document.getElementById("userProfileSelect").value;
+            const s = staffList[idx];
+            document.getElementById("userDetailBox").innerHTML =
+                '<p><b>Name:</b> ' + s.name + '</p>' +
+                '<p><b>Department:</b> ' + s.dept + '</p>' +
+                '<p><b>Basic Salary:</b> ' + Number(s.basic).toLocaleString() + ' ETB</p>' +
+                '<p><b>Net Salary:</b> ' + Number(s.net).toLocaleString() + ' ETB</p>' +
+                '<p><b>Payment Status:</b> ' + s.status + '</p>';
+        }
+        function renderTable() {
+                const actor = document.getElementById("actorSelect").value;
+                const tbody = document.getElementById("staffTableBody");
+                let rowsHtml = "";
+
+                for (let i = 0; i < staffList.length; i++) {
+                    const staff = staffList[i];
+                    let badgeClass = "st-pending";
+                    if (staff.status === "Approved") badgeClass = "st-approved";
+                    else if (staff.status === "Paid") badgeClass = "st-paid";
+                    else if (staff.status === "Rejected") badgeClass = "st-rejected";
+
+                    let actionHtml = "";
+                    if (actor === "admin") {
+                        actionHtml = '<button class="act-btn act-reject" onclick="deleteStaff(' + i + ')">Delete</button>';
+                    } else if (actor === "manager") {
+                        if (staff.status === "Pending Approval") {
+                            actionHtml = '<button class="act-btn act-approve" onclick="updateStatus(' + i + ', \'Approved\')">Approve</button>' +
+                                '<button class="act-btn act-reject" onclick="updateStatus(' + i + ', \'Rejected\')">Reject</button>';
+                        } else {
+                            actionHtml = '<span style="color:#64748b; font-size:12px;">Reviewed</span>';
+                        }
+                    } else if (actor === "finance") {
+                        actionHtml = '<button class="act-btn act-slip" onclick="alert(\'Tax & 7% Pension verified for ' + staff.name + '\')">Audit Tax</button>';
+                    } else if (actor === "cashier") {
+                        if (staff.status === "Approved") {
+                            actionHtml = '<button class="act-btn act-pay" onclick="updateStatus(' + i + ', \'Paid\')">Disburse Pay</button>';
+                        } else if (staff.status === "Paid") {
+                            actionHtml = '<button class="act-btn act-slip" onclick="printSlip(' + i + ')">Print Slip</button>';
+                        } else {
+                            actionHtml = '<span style="color:#94a3b8; font-size:12px;">Awaiting Approval</span>';
+                        }
+                    } else if (actor === "user") {
+                        actionHtml = '<button class="act-btn act-slip" onclick="printSlip(' + i + ')">View Payslip</button>';
+                    }
+
+                    rowsHtml += '<tr>' +
+                        '<td><b>' + staff.id + '</b></td>' +
+                        '<td>' + staff.name + '</td>' +
+                        '<td>' + Number(staff.basic).toLocaleString() + ' ETB</td>' +
+                        '<td><b>' + Number(staff.net).toLocaleString() + ' ETB</b></td>' +
+                        '<td><span class="badge ' + badgeClass + '">' + staff.status + '</span></td>' +
+                        '<td>' + actionHtml + '</td>' +
+                        '</tr>';
+                }
+                tbody.innerHTML = rowsHtml;
+            }
+
+            function addStaff() {
+                const id = document.getElementById("newId").value.trim();
+                const name = document.getElementById("newName").value.trim();
+                const dept = document.getElementById("newDept").value.trim() || "General";
+                const basic = parseFloat(document.getElementById("newBasic").value);
+                if (!id || !name || isNaN(basic) || basic <= 0) {alert("Please fill all fields properly!"); return;}
+                staffList.push({id: id, name: name, dept: dept, basic: basic, net: calculateNet(basic), status: "Pending Approval"});
+                switchActor();
+            }
+
+            function deleteStaff(index) {
+                if (confirm("Remove this staff record?")) {staffList.splice(index, 1); switchActor();}
+            }
+
+            function updateStatus(index, newStatus) {
+                staffList[index].status = newStatus;
+                switchActor();
+            }
+
+            function approveAll() {
+                for (let i = 0; i < staffList.length; i++) {
+                    if (staffList[i].status === "Pending Approval") staffList[i].status = "Approved";
+                }
+                switchActor();
+            }
+
+            function payAllApproved() {
+                for (let i = 0; i < staffList.length; i++) {
+                    if (staffList[i].status === "Approved") staffList[i].status = "Paid";
+                }
+                switchActor();
+            }
+
+            function recalculateAll() {
+                for (let i = 0; i < staffList.length; i++) {
+                    staffList[i].net = calculateNet(staffList[i].basic);
+                }
+                alert("All salaries, Ethiopian Income Tax, and 7% Pension recalculated!");
+                switchActor();
+            }
+
+            function printSlip(index) {
+                const s = staffList[index];
+                const win = window.open("", "", "width=450,height=500");
+                win.document.write('<html><body style="font-family:Arial; padding:25px;">' +
+                    '<h2 style="text-align:center; color:#1e334a;">Alkan College Payslip</h2><hr>' +
+                    '<p><b>Staff ID:</b> ' + s.id + '</p>' +
+                    '<p><b>Full Name:</b> ' + s.name + '</p>' +
+                    '<p><b>Department:</b> ' + s.dept + '</p>' +
+                    '<p><b>Basic Salary:</b> ' + Number(s.basic).toLocaleString() + ' ETB</p>' +
+                    '<p><b>Net Salary Paid:</b> ' + Number(s.net).toLocaleString() + ' ETB</p>' +
+                    '<p><b>Status:</b> ' + s.status + '</p><hr>' +
+                    '<script>window.print();<\/script></body></html>');
+                win.document.close();
+            }
+
+            window.onload = switchActor;
+        </script>
+</body>
+
+</html>
